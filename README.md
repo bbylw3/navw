@@ -23,7 +23,7 @@
 - SEO/社交
   - description/keywords/canonical 元信息
   - Open Graph 与 Twitter Card（社交分享预览）
-  - 新拟物风格图标：SVG favicon、多尺寸 ICO、Apple Touch Icon 与 Web App Manifest
+  - 新拟物风格图标：与站点主题一致的深浅色 SVG favicon（随系统主题切换）、多尺寸 ICO、Apple Touch Icon 与 Web App Manifest
 
 ## 优化依据：modern-web-guidance
 
@@ -49,8 +49,8 @@
   全部样式与变量。合并为单层样式；统一容器宽度与间距、导航胶囊居中策略、焦点态与主题支持。
 - [`main.js`](main.js:1)  
   行为逻辑：导航滚动高亮（原生 scroll-target-group 优先，IntersectionObserver 回退），并同步 `aria-current`。外链安全属性直接写在 HTML 中。
-- [`icon.svg`](icon.svg:1) / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` / `maskable-512.png`  
-  新拟物风格站点图标，覆盖浏览器标签页、桌面快捷方式与 PWA。
+- [`icon.svg`](icon.svg:1) / [`icon-light.svg`](icon-light.svg:1) / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` / `maskable-512.png`  
+  与站点配色和阴影变量一致的新拟物图标：深色与浅色 SVG favicon 随系统主题切换，其余图标覆盖浏览器标签页、桌面快捷方式与 PWA。
 - [`site.webmanifest`](site.webmanifest:1)  
   Web App Manifest，声明站点名称、主题色与 PWA 图标。
 

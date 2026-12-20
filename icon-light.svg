@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="WebNav Hub">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8fafc"/>
+      <stop offset="1" stop-color="#eef1f4"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f4f6f9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="88%" r="65%">
+      <stop offset="0" stop-color="#ff9000" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ff9000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sheen" cx="18%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.65"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa32e"/>
+      <stop offset="0.45" stop-color="#ff9000"/>
+      <stop offset="1" stop-color="#f08100"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect width="512" height="512" rx="116"/>
+    </clipPath>
+    <filter id="neuOut" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15" result="blur"/>
+      <feOffset in="blur" dx="13" dy="13" result="oDark"/>
+      <feFlood flood-color="#000000" flood-opacity="0.18" result="cDark"/>
+      <feComposite in="cDark" in2="oDark" operator="in" result="sDark"/>
+      <feOffset in="blur" dx="-11" dy="-11" result="oLight"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.75" result="cLight"/>
+      <feComposite in="cLight" in2="oLight" operator="in" result="sLight"/>
+      <feMerge>
+        <feMergeNode in="sDark"/>
+        <feMergeNode in="sLight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="emboss" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset in="blur" dx="7" dy="9" result="oDark"/>
+      <feFlood flood-color="#000000" flood-opacity="0.20" result="cDark"/>
+      <feComposite in="cDark" in2="oDark" operator="in" result="sDark"/>
+      <feOffset in="blur" dx="-3" dy="-3" result="oLight"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.75" result="cLight"/>
+      <feComposite in="cLight" in2="oLight" operator="in" result="sLight"/>
+      <feMerge>
+        <feMergeNode in="sDark"/>
+        <feMergeNode in="sLight"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <rect width="512" height="512" fill="url(#sheen)"/>
+    <rect width="512" height="512" fill="url(#glow)"/>
+  </g>
+
+  <rect x="78" y="78" width="356" height="356" rx="84" fill="url(#tile)" filter="url(#neuOut)"/>
+  <rect x="79" y="79" width="354" height="354" rx="83" fill="none" stroke="#000000" stroke-opacity="0.06" stroke-width="2"/>
+  <path d="M96 150 H416" stroke="#ffffff" stroke-opacity="0.8" stroke-width="2" fill="none"/>
+
+  <g filter="url(#emboss)">
+    <path d="M152 174 L208 340 L256 234 L304 340 L360 174" fill="none" stroke="url(#w)" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
