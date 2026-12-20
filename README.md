@@ -8,16 +8,16 @@
   - 新拟物（Soft UI）：柔和外/内阴影、哑光材质、浮雕文字、按压态反馈
   - 响应式布局：多断点栅格、触控尺寸与阴影比例随屏幕自适应
   - 导航胶囊居中：nav → .nav-wrap → ul 三层居中策略，内容宽度自适应
-  - 键盘可达性：清晰的 focus-visible 焦点环、可读对比度
-  - 平滑滚动：CSS scroll-behavior 与 JS scrollIntoView 双兜底
+  - 键盘可达性：清晰的 focus-visible 焦点环、跳转主要内容链接、可读对比度
+  - 语义化链接卡片：整卡即链接，图标对辅助技术隐藏，卡片具备可访问名称
+  - 滚动高亮：优先使用原生 `scroll-target-group` / `:target-current`，不支持时回退 IntersectionObserver，并同步 `aria-current`
+  - 平滑滚动：仅在用户未开启“减少动态效果”时启用
 - 性能优化
-  - 关键 CSS 预加载，Font Awesome 延迟加载（media=print + onload）
-  - CDN 预连接与 DNS 预取，脚本使用 defer
-  - requestIdleCallback 优化非关键任务执行时机
-  - 硬件加速启用：translate3d 和 will-change 提升动画性能
-  - 事件委托优化：减少事件监听器数量
-  - Intersection Observer 预加载优化
-  - CSS 代码精简：移除重复样式，优化选择器
+  - Font Awesome 延迟加载（media=print + onload），固定版本并带 SRI 完整性校验
+  - CDN 预连接，脚本使用 defer
+  - 卡片网格按需渲染（content-visibility + contain-intrinsic-size），减少长列表渲染开销
+  - CSS 代码精简：合并三层重复的新拟物样式
+  - 去掉全局 will-change 与多余合成层，降低显存占用
 - SEO/社交
   - description/keywords/canonical 元信息
   - Open Graph 与 Twitter Card（社交分享预览）
@@ -28,9 +28,9 @@
 - [`index.html`](index.html:1)  
   页面结构与 meta、性能与 SEO 优化标签。包含 Header、Nav、Main（分类/卡片）与 Footer。
 - [`style.css`](style.css:1)  
-  全部样式与变量。包含基础层、Neumorphism 增强层与最终覆盖层；统一容器宽度与间距、导航胶囊居中策略。
+  全部样式与变量。合并为单层样式；统一容器宽度与间距、导航胶囊居中策略、焦点态与主题支持。
 - [`main.js`](main.js:1)  
-  行为逻辑：外链安全 rel 补充、内部锚点平滑滚动、历史记录 pushState、hashchange 高亮同步。
+  行为逻辑：导航滚动高亮（原生 scroll-target-group 优先，IntersectionObserver 回退），并同步 `aria-current`。外链安全属性直接写在 HTML 中。
 
 ## 快速开始
 
@@ -61,28 +61,26 @@
 ## 性能优化详情
 
 ### CSS 优化
-- 移除了大量重复和冗余的样式代码
-- 合并了相同选择器的规则，减小文件体积
-- 使用 CSS 变量优化 Neumorphism 阴影定义
-- 添加 will-change 提示浏览器优化关键动画元素
-- 启用硬件加速（translate3d）提升渲染性能
+- 合并三层重复的新拟物样式为单一图层，1281 行精简为约 640 行
+- 使用 CSS 变量统一管理 Neumorphism 阴影与颜色
+- 去掉全局 will-change 与多余合成层
+- 屏幕外卡片网格使用 content-visibility: auto，降低长列表渲染成本
+- prefers-reduced-motion 下关闭过渡与平滑滚动
 
 ### JavaScript 优化
-- 优化导航 active 状态切换逻辑，避免不必要的 DOM 遍历
-- 使用事件委托减少事件监听器数量
-- 实现防抖处理防止频繁操作
-- 添加 Intersection Observer 预加载机制
-- 优化平滑滚动函数，使用现代浏览器原生 API
+- 用原生 scroll-target-group / :target-current 实现滚动高亮
+- 不支持的浏览器使用 IntersectionObserver 回退
+- 视觉高亮同步 aria-current，去掉不再需要的脚本逻辑
 
-### 资源优化
-- 优化 Font Awesome 加载，添加 onload 回调清理
-- 添加 viewport 优化参数 shrink-to-fit=no
-- 预加载关键字体资源
+### 资源与安全优化
+- Font Awesome 延迟加载（onload 后切换 media），并带 SRI 与 crossorigin
+- 固定 CDN 版本，添加 referrer 策略
+- 移除无用的字体预连接、重复 CSS preload 与空的空闲回调脚本
 
-### 渲染优化
-- 使用 transform3d 启用硬件加速
-- 优化卡片悬停效果，减少重排重绘
-- 合理使用 will-change 属性提示浏览器优化
+### 可访问性优化
+- 链接卡片改为语义化 `<a>`，具有可访问名称，图标 aria-hidden
+- 添加“跳到主要内容”链接与导航区域 aria-label
+- 锚点目标增加 scroll-margin，跳转不被粘性导航遮挡
 
 ## 自定义与扩展
 
