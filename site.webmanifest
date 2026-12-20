@@ -1,0 +1,30 @@
+{
+  "name": "WebNav Hub",
+  "short_name": "WebNav",
+  "description": "高效的分类网址导航，AI 搜索、工具、社交媒体、云存储、邮箱与科技资讯一站式直达。",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0e0f13",
+  "theme_color": "#151823",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

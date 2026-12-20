@@ -23,7 +23,7 @@
 - SEO/社交
   - description/keywords/canonical 元信息
   - Open Graph 与 Twitter Card（社交分享预览）
-  - PWA 图标与 manifest 链接（可选扩展）
+  - 新拟物风格图标：SVG favicon、多尺寸 ICO、Apple Touch Icon 与 Web App Manifest
 
 ## 优化依据：modern-web-guidance
 
@@ -49,6 +49,10 @@
   全部样式与变量。合并为单层样式；统一容器宽度与间距、导航胶囊居中策略、焦点态与主题支持。
 - [`main.js`](main.js:1)  
   行为逻辑：导航滚动高亮（原生 scroll-target-group 优先，IntersectionObserver 回退），并同步 `aria-current`。外链安全属性直接写在 HTML 中。
+- [`icon.svg`](icon.svg:1) / `favicon.ico` / `apple-touch-icon.png` / `icon-192.png` / `icon-512.png` / `maskable-512.png`  
+  新拟物风格站点图标，覆盖浏览器标签页、桌面快捷方式与 PWA。
+- [`site.webmanifest`](site.webmanifest:1)  
+  Web App Manifest，声明站点名称、主题色与 PWA 图标。
 
 ## 部署指南
 
@@ -154,7 +158,7 @@
   - 增加资源指纹（文件名 hash）与强缓存策略（需配合服务器）
 - SEO
   - 生成 `sitemap.xml` 与 `robots.txt`
-  - 将 `og:image`、`favicon`、`site.webmanifest` 文件落地至项目并更新链接
+  - 将 `og:image` 文件落地至项目并更新链接
 - 可访问性
   - 补充更多 aria-label/aria-current、添加“跳到主内容”链接
   - 针对屏幕阅读器优化链接文案与图标隐藏文本
