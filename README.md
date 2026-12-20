@@ -2,6 +2,8 @@
 
 一个简洁、响应式的新拟物风格（Neumorphism）网址导航单页应用。涵盖 AI 搜索、实用工具、社交媒体、云存储、邮箱与科技资讯等分类，支持平滑滚动、粘性导航、高可读对比度与键盘可达性，并进行了深度性能优化与 SEO 优化。
 
+项目遵循 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 指南完成现代化优化，保持界面不变。
+
 ## 特性概览
 
 - UI/UX
@@ -23,6 +25,22 @@
   - Open Graph 与 Twitter Card（社交分享预览）
   - PWA 图标与 manifest 链接（可选扩展）
 
+## 优化依据：modern-web-guidance
+
+本项目使用 [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 提供的指南与技能完成审查和优化：
+
+- 使用 `legacy-scan` 扫描旧版模式，修复外链资源缺少 SRI 的问题（当前扫描结果为 0 条）
+- 通过 `search` / `retrieve` 查阅并应用以下指南：
+  - `icons`、`navbar`、`scrollspy`：图标延迟加载与滚动导航高亮
+  - `secure-external-subresources`：外部样式表完整性校验（SRI）与引用策略
+  - `performance`、`css`：CSS 去重、按需渲染、动画与合成层优化
+  - `accessibility`、`html`：语义化结构、跳转链接、焦点态与 ARIA 状态
+- 复现检查命令：
+
+  ```bash
+  npx -y modern-web-guidance@latest legacy-scan .
+  ```
+
 ## 目录结构
 
 - [`index.html`](index.html:1)  
@@ -32,16 +50,44 @@
 - [`main.js`](main.js:1)  
   行为逻辑：导航滚动高亮（原生 scroll-target-group 优先，IntersectionObserver 回退），并同步 `aria-current`。外链安全属性直接写在 HTML 中。
 
-## 快速开始
+## 部署指南
 
-1. 克隆或下载本仓库
-2. 直接双击打开 [`index.html`](index.html:1) 即可本地预览（纯静态，无需构建）
-3. 若需本地 HTTP 服务（便于缓存与相对路径测试），可使用任意静态服务器（如 VSCode Live Server）
+本项目是纯静态站点，无需构建步骤。各平台通用配置：构建命令留空，发布目录为仓库根目录 `.`。
+
+### GitHub Pages
+
+1. 将仓库推送到 GitHub
+2. 打开仓库 **Settings → Pages**
+3. 在 **Build and deployment** 中选择 **Deploy from a branch**
+4. 分支选择 `main`，目录选择 `/ (root)`，点击 **Save**
+5. 等待部署完成，访问 `https://<用户名>.github.io/<仓库名>/`
+
+### Netlify
+
+1. 登录 [Netlify](https://www.netlify.com/)，点击 **Add new site → Import an existing project**
+2. 连接 GitHub 并选择本仓库
+3. Build command 留空，Publish directory 填写 `.`
+4. 点击 **Deploy site**，完成后使用分配的域名访问
+5. 如需自定义域名，在 **Domain management** 中添加
+
+### Vercel
+
+1. 登录 [Vercel](https://vercel.com/)，点击 **Add New → Project**
+2. 导入本仓库
+3. Framework Preset 选择 **Other**，Build Command 与 Output Directory 保持默认或留空，Root Directory 为 `.`
+4. 点击 **Deploy**，完成后使用分配的域名访问
+
+### Cloudflare Pages
+
+1. 登录 [Cloudflare Dashboard](https://dash.cloudflare.com/)，进入 **Workers & Pages → Create → Pages → Connect to Git**
+2. 选择本仓库
+3. Build command 留空，Build output directory 填写 `/`
+4. 点击 **Save and Deploy**，完成后使用 `*.pages.dev` 域名访问
 
 ## 使用说明
 
 - 导航栏点击分类标签，会平滑滚动至对应区块，并在地址栏更新 hash（支持前进/后退）。
-- 外部链接均在新窗口打开，并由脚本自动补全 `rel="noopener noreferrer"`。
+- 外部链接均在新窗口打开，`rel="noopener noreferrer"` 已直接写入 HTML。
 - 小屏幕下，导航与卡片尺寸/阴影比例自动缩放以保持触控友好。
 
 ## 设计与实现要点
@@ -61,6 +107,7 @@
 ## 性能优化详情
 
 ### CSS 优化
+
 - 合并三层重复的新拟物样式为单一图层，1281 行精简为约 640 行
 - 使用 CSS 变量统一管理 Neumorphism 阴影与颜色
 - 去掉全局 will-change 与多余合成层
@@ -68,16 +115,19 @@
 - prefers-reduced-motion 下关闭过渡与平滑滚动
 
 ### JavaScript 优化
+
 - 用原生 scroll-target-group / :target-current 实现滚动高亮
 - 不支持的浏览器使用 IntersectionObserver 回退
 - 视觉高亮同步 aria-current，去掉不再需要的脚本逻辑
 
 ### 资源与安全优化
+
 - Font Awesome 延迟加载（onload 后切换 media），并带 SRI 与 crossorigin
 - 固定 CDN 版本，添加 referrer 策略
 - 移除无用的字体预连接、重复 CSS preload 与空的空闲回调脚本
 
 ### 可访问性优化
+
 - 链接卡片改为语义化 `<a>`，具有可访问名称，图标 aria-hidden
 - 添加“跳到主要内容”链接与导航区域 aria-label
 - 锚点目标增加 scroll-margin，跳转不被粘性导航遮挡
@@ -85,18 +135,17 @@
 ## 自定义与扩展
 
 - 配色与风格  
-  修改 [`style.css`](style.css:368) 中 `:root` 的色彩与阴影变量，即可全局切换主题。
+  修改 [`style.css`](style.css:6) 中 `:root` 的色彩与阴影变量，即可全局切换主题。
 - 分类与卡片  
-  在 [`index.html`](index.html:70) 的对应分类 `section.link-grid` 中添加或调整卡片结构：
+  在 [`index.html`](index.html:72) 的对应分类 `section.link-grid` 中添加或调整卡片结构：
   ```html
-  <div class="link-card">
-    <a href="https://example.com" target="_blank"></a>
-    <i class="fa-solid fa-star"></i>
-    <h3>示例站点</h3>
-  </div>
+  <a class="link-card" href="https://example.com" target="_blank" rel="noopener noreferrer">
+    <i class="fa-solid fa-star" aria-hidden="true"></i>
+    <span class="card-title">示例站点</span>
+  </a>
   ```
 - 图标  
-  统一使用 Font Awesome; 若需进一步提速，可改为自托管并做「图标子集」以减少体积。
+  统一使用 Font Awesome；若需进一步提速，可改为自托管并做「图标子集」以减少体积。
 
 ## 最佳实践建议（可选后续）
 
@@ -107,7 +156,7 @@
   - 生成 `sitemap.xml` 与 `robots.txt`
   - 将 `og:image`、`favicon`、`site.webmanifest` 文件落地至项目并更新链接
 - 可访问性
-  - 补充更多 aria-label/aria-current、添加 "跳到主内容" 链接
+  - 补充更多 aria-label/aria-current、添加“跳到主内容”链接
   - 针对屏幕阅读器优化链接文案与图标隐藏文本
 
 ## 许可证
